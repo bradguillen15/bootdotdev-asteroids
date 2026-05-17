@@ -7,3 +7,28 @@ requires-python = ">=3.13"
 dependencies = [
     "pygame==2.6.1",
 ]
+
+[dependency-groups]
+dev = [
+    "basedpyright>=1.39.4",
+    "ruff>=0.15.13",
+]
+
+[tool.ruff]
+target-version = "py313"
+line-length = 88
+exclude = ["logger.py"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.ruff.lint.per-file-ignores]
+# Boot.dev requires `dt` before movement logic uses it
+"main.py" = ["F841"]
+
+[tool.basedpyright]
+pythonVersion = "3.13"
+typeCheckingMode = "basic"
+exclude = ["logger.py"]
+reportUnusedVariable = "warning"
+reportUnusedCallResult = "none"
